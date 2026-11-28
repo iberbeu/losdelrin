@@ -285,6 +285,9 @@
       cursor: pointer;
     }
     .concert-ticket:hover { background: var(--burgundy); }
+    a.concert-item { text-decoration: none; color: inherit; }
+    .concert-cta { border-left-color: var(--gold); }
+    .concert-cta:hover .concert-ticket { background: var(--burgundy); }
     .maps-link {
       display: inline-flex;
       align-items: center;
@@ -675,6 +678,22 @@
       filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
     }
 
+    .ig-video-card {
+      background: linear-gradient(135deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
+    }
+    .ig-video-card .video-link-overlay {
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(0,0,0,0.25);
+    }
+    .ig-video-label {
+      color: white;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
     /* ─── FOOTER ─────────────────────────────────────────────────── */
     footer {
       background: var(--navy);
@@ -766,29 +785,6 @@
       <!-- Concert placeholder 1 -->
       <div class="concert-item">
         <div class="concert-date">
-          <div class="day">13.11</div>
-          <div class="month">2026</div>
-        </div>
-        <div class="concert-info">
-          <div class="venue">
-            <span data-lang="en" class="lang-active">Gleis 58</span>
-            <span data-lang="de">Gleis 58</span>
-            <span data-lang="es">Gleis 58</span>
-            <a href="https://maps.app.goo.gl/vd3J2YxppqCvBBCf8" target="_blank" rel="noopener" class="maps-link" title="Open in Google Maps" aria-label="Open Gleis 58 in Google Maps">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
-            </a>
-          </div>
-          <div class="location">Basel, Switzerland</div>
-        </div>
-        <div class="concert-ticket">
-          <span data-lang="en" class="lang-active">November 13th 2026 - 19:00</span>
-          <span data-lang="de">13 November 2026 - 19:00</span>
-          <span data-lang="es">13 Noviembre 2026 - 19:00</span>
-        </div>
-      </div>
-      <!-- Concert placeholder 2 -->
-      <div class="concert-item">
-        <div class="concert-date">
           <div class="day">28.11</div>
           <div class="month">2026</div>
         </div>
@@ -809,6 +805,57 @@
           <span data-lang="es">28 Noviembre 2026 - 19:00</span>
         </div>
       </div>
+      <!-- Concert placeholder 2 -->
+      <div class="concert-item">
+        <div class="concert-date">
+          <div class="day">29.11</div>
+          <div class="month">2026</div>
+        </div>
+        <div class="concert-info">
+          <div class="venue">
+            <span data-lang="en" class="lang-active">Restaurant Max</span>
+            <span data-lang="de">Restaurant Max</span>
+            <span data-lang="es">Restaurante Max</span>
+            <a href="https://maps.app.goo.gl/CihMGt1TMiybtVzTA" target="_blank" rel="noopener" class="maps-link" title="Open in Google Maps" aria-label="Restaurant Max in Google Maps">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            </a>
+          </div>
+          <div class="location">Basel, Switzerland</div>
+        </div>
+        <div class="concert-ticket">
+          <span data-lang="en" class="lang-active">November 29th 2026 - 16:00</span>
+          <span data-lang="de">29. November 2026 - 16:00</span>
+          <span data-lang="es">29 Noviembre 2026 - 16:00</span>
+        </div>
+      </div>
+      <!-- Call to action: book us -->
+      <a href="https://www.instagram.com/losdelrin.bs/" target="_blank" rel="noopener" class="concert-item concert-cta">
+        <div class="concert-date">
+          <div class="day">?</div>
+          <div class="month">
+            <span data-lang="en" class="lang-active">Your date</span>
+            <span data-lang="de">Euer Datum</span>
+            <span data-lang="es">Tu fecha</span>
+          </div>
+        </div>
+        <div class="concert-info">
+          <div class="venue">
+            <span data-lang="en" class="lang-active">More concerts?</span>
+            <span data-lang="de">Mehr Konzerte?</span>
+            <span data-lang="es">¿Más conciertos?</span>
+          </div>
+          <div class="location">
+            <span data-lang="en" class="lang-active">Message us on Instagram and let's organise one together</span>
+            <span data-lang="de">Schreibt uns auf Instagram und wir organisieren gemeinsam eins</span>
+            <span data-lang="es">Escríbenos por Instagram y organizamos uno juntos</span>
+          </div>
+        </div>
+        <div class="concert-ticket">
+          <span data-lang="en" class="lang-active">Message us</span>
+          <span data-lang="de">Schreibt uns</span>
+          <span data-lang="es">Escríbenos</span>
+        </div>
+      </a>
     </div>
 
     <div class="ornament">✦ ✦ ✦</div>
@@ -1331,22 +1378,18 @@
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </div>
       </a>
-      <div class="video-placeholder">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        <span>
-          <span data-lang="en" class="lang-active">Video coming soon</span>
-          <span data-lang="de">Video folgt bald</span>
-          <span data-lang="es">Vídeo próximamente</span>
-        </span>
-      </div>
-      <div class="video-placeholder">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        <span>
-          <span data-lang="en" class="lang-active">Video coming soon</span>
-          <span data-lang="de">Video folgt bald</span>
-          <span data-lang="es">Vídeo próximamente</span>
-        </span>
-      </div>
+      <a href="https://www.instagram.com/losdelrin.bs/p/Df5Fq7HkXPs/?img_index=1" target="_blank" rel="noopener" class="video-link-card ig-video-card" aria-label="Los del Rin video 2 on Instagram">
+        <img src="img/concierto_gleis_2.png" alt="Los del Rin concierto en Gleis 58" />
+        <div class="video-link-overlay">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/losdelrin.bs/p/Df5FEUfEZH0/" target="_blank" rel="noopener" class="video-link-card ig-video-card" aria-label="Los del Rin video 3 on Instagram">
+        <img src="img/concierto_gleis_1.png" alt="Los del Rin concierto en Gleis 58" />
+        <div class="video-link-overlay">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </a>
     </div>
 
     <!-- HOW TO ADD VIDEOS — comment for editing:
