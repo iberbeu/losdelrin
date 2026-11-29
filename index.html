@@ -97,7 +97,10 @@
     /* ─── HERO ───────────────────────────────────────────────────── */
     #hero {
       min-height: 100vh;
-      background: linear-gradient(160deg, var(--navy) 0%, #0d1825 60%, var(--dark-red) 100%);
+      background:
+        linear-gradient(160deg, rgba(28,43,74,0.72) 0%, rgba(13,24,37,0.62) 55%, rgba(106,20,34,0.78) 100%),
+        url('img/the_band_faces.webp') center calc(50% + 43px) / auto min(calc(100% - 86px), 95vw) no-repeat,
+        linear-gradient(160deg, var(--navy) 0%, #0d1825 60%, var(--dark-red) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -111,7 +114,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 40%, rgba(139,26,47,0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse at 50% 45%, rgba(13,24,37,0.45) 0%, rgba(13,24,37,0.12) 55%, transparent 80%);
       pointer-events: none;
     }
     .hero-logo {
@@ -119,7 +122,11 @@
       border-radius: 50%;
       box-shadow: 0 0 60px rgba(255,255,255,0.15), 0 0 120px rgba(255,255,255,0.08);
       margin-bottom: 36px;
+      position: relative;
     }
+    #hero::before { z-index: 1; }
+    #hero > * { position: relative; z-index: 2; }
+    #hero > .hero-scroll { position: absolute; }
     .hero-tagline {
       color: var(--cream);
       font-size: clamp(0.9rem, 2vw, 1.05rem);
@@ -288,6 +295,33 @@
     a.concert-item { text-decoration: none; color: inherit; }
     .concert-cta { border-left-color: var(--gold); }
     .concert-cta:hover .concert-ticket { background: var(--burgundy); }
+    .past-concerts { margin-top: 28px; }
+    .past-concerts[hidden] { display: none; }
+    .past-concerts summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 10px 0;
+      user-select: none;
+    }
+    .past-concerts summary::-webkit-details-marker { display: none; }
+    .past-concerts summary::before {
+      content: '▸';
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .past-concerts[open] summary::before { transform: rotate(90deg); }
+    .past-concerts summary > span { display: none; }
+    .past-concerts summary > span.lang-active { display: inline; }
+    .past-concerts .concert-list { margin-top: 12px; }
+    .past-concerts .concert-item { opacity: 0.6; border-left-color: rgba(245,230,216,0.3); }
+    .past-concerts .concert-item:hover { opacity: 0.85; }
     .maps-link {
       display: inline-flex;
       align-items: center;
@@ -781,53 +815,8 @@
       <span data-lang="es">Próximos Conciertos</span>
     </h2>
 
-    <div class="concert-list">
-      <!-- Concert placeholder 1 -->
-      <div class="concert-item">
-        <div class="concert-date">
-          <div class="day">28.11</div>
-          <div class="month">2026</div>
-        </div>
-        <div class="concert-info">
-          <div class="venue">
-            <span data-lang="en" class="lang-active">T-Punto Gourmet Factory</span>
-            <span data-lang="de">T-Punto Gourmet Factory</span>
-            <span data-lang="es">T-Punto Gourmet Factory</span>
-            <a href="https://maps.app.goo.gl/mV9wwQ8G89LMULTM8" target="_blank" rel="noopener" class="maps-link" title="Open in Google Maps" aria-label="T-Punto Gourmet Factory in Google Maps">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
-            </a>
-          </div>
-          <div class="location">Basel, Switzerland</div>
-        </div>
-        <div class="concert-ticket">
-          <span data-lang="en" class="lang-active">November 28th 2026 - 19:00</span>
-          <span data-lang="de">28 November 2026 - 19:00</span>
-          <span data-lang="es">28 Noviembre 2026 - 19:00</span>
-        </div>
-      </div>
-      <!-- Concert placeholder 2 -->
-      <div class="concert-item">
-        <div class="concert-date">
-          <div class="day">29.11</div>
-          <div class="month">2026</div>
-        </div>
-        <div class="concert-info">
-          <div class="venue">
-            <span data-lang="en" class="lang-active">Restaurant Max</span>
-            <span data-lang="de">Restaurant Max</span>
-            <span data-lang="es">Restaurante Max</span>
-            <a href="https://maps.app.goo.gl/CihMGt1TMiybtVzTA" target="_blank" rel="noopener" class="maps-link" title="Open in Google Maps" aria-label="Restaurant Max in Google Maps">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
-            </a>
-          </div>
-          <div class="location">Basel, Switzerland</div>
-        </div>
-        <div class="concert-ticket">
-          <span data-lang="en" class="lang-active">November 29th 2026 - 16:00</span>
-          <span data-lang="de">29. November 2026 - 16:00</span>
-          <span data-lang="es">29 Noviembre 2026 - 16:00</span>
-        </div>
-      </div>
+    <div class="concert-list" id="upcoming-concerts">
+      <!-- Upcoming concerts are inserted here automatically (see CONCERTS in the script) -->
       <!-- Call to action: book us -->
       <a href="https://www.instagram.com/losdelrin.bs/" target="_blank" rel="noopener" class="concert-item concert-cta">
         <div class="concert-date">
@@ -857,6 +846,15 @@
         </div>
       </a>
     </div>
+
+    <details class="past-concerts" id="past-concerts">
+      <summary>
+        <span data-lang="en" class="lang-active">Past concerts</span>
+        <span data-lang="de">Vergangene Konzerte</span>
+        <span data-lang="es">Conciertos pasados</span>
+      </summary>
+      <div class="concert-list" id="past-concerts-list"></div>
+    </details>
 
     <div class="ornament">✦ ✦ ✦</div>
     <p class="no-concerts">
@@ -1411,6 +1409,62 @@
 <script>
   // ── Language switcher ──
   const LANGS = ['en', 'de', 'es'];
+
+  // ── Concerts ──
+  // To add a concert, just add a line here. It is shown under "Upcoming"
+  // until the end of its day, then it moves to "Past concerts" by itself.
+  // date: 'YYYY-MM-DD', time: 'HH:MM', maps: Google Maps link (optional),
+  // venue: a text, or { en: '...', de: '...', es: '...' } if it changes per language.
+  const CONCERTS = [
+    { date: '2026-07-10', time: '19:00', venue: 'La Isla Food Truck',      maps: 'https://maps.app.goo.gl/VsxSjAuJhbWCbon98' },
+    { date: '2026-11-13', time: '19:00', venue: 'Gleis 58',                maps: 'https://maps.app.goo.gl/vd3J2YxppqCvBBCf8' },
+    { date: '2026-11-28', time: '19:00', venue: 'T-Punto Gourmet Factory', maps: 'https://maps.app.goo.gl/mV9wwQ8G89LMULTM8' },
+    { date: '2026-11-29', time: '16:00', venue: { en: 'Restaurant Max', de: 'Restaurant Max', es: 'Restaurante Max' }, maps: 'https://maps.app.goo.gl/CihMGt1TMiybtVzTA' },
+  ];
+
+  (function renderConcerts() {
+    const MONTHS = {
+      en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+      de: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+      es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+    };
+    const ord = d => d + (d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d !== 12 ? 'nd' : d % 10 === 3 && d !== 13 ? 'rd' : 'th');
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const pad = n => String(n).padStart(2, '0');
+    const pin = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>';
+
+    function item(c) {
+      const [y, m, d] = c.date.split('-').map(Number);
+      const v = typeof c.venue === 'string' ? { en: c.venue, de: c.venue, es: c.venue } : c.venue;
+      const t = c.time ? ' - ' + c.time : '';
+      const when = {
+        en: `${MONTHS.en[m-1]} ${ord(d)} ${y}${t}`,
+        de: `${d}. ${MONTHS.de[m-1]} ${y}${t}`,
+        es: `${d} ${MONTHS.es[m-1]} ${y}${t}`,
+      };
+      const maps = c.maps ? `<a href="${esc(c.maps)}" target="_blank" rel="noopener" class="maps-link" title="Open in Google Maps" aria-label="${esc(v.en)} in Google Maps">${pin}</a>` : '';
+      return `<div class="concert-item">
+        <div class="concert-date"><div class="day">${pad(d)}.${pad(m)}</div><div class="month">${y}</div></div>
+        <div class="concert-info">
+          <div class="venue">${LANGS.map(l => `<span data-lang="${l}">${esc(v[l])}</span>`).join('')}${maps}</div>
+          <div class="location">${esc(c.location || 'Basel, Switzerland')}</div>
+        </div>
+        <div class="concert-ticket">${LANGS.map(l => `<span data-lang="${l}">${esc(when[l])}</span>`).join('')}</div>
+      </div>`;
+    }
+
+    // Today's date in Swiss time (YYYY-MM-DD), wherever the visitor is
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const sorted = [...CONCERTS].sort((a, b) => a.date.localeCompare(b.date));
+    const upcoming = sorted.filter(c => c.date >= today);
+    const past = sorted.filter(c => c.date < today).reverse(); // most recent first
+
+    const up = document.getElementById('upcoming-concerts');
+    up.insertAdjacentHTML('afterbegin', upcoming.map(item).join(''));
+    document.getElementById('past-concerts-list').innerHTML = past.map(item).join('');
+    document.getElementById('past-concerts').hidden = past.length === 0;
+  })();
+
   let currentLang = 'en';
 
   function setLang(lang) {
