@@ -1415,11 +1415,15 @@
   // until the end of its day, then it moves to "Past concerts" by itself.
   // date: 'YYYY-MM-DD', time: 'HH:MM', maps: Google Maps link (optional),
   // venue: a text, or { en: '...', de: '...', es: '...' } if it changes per language.
+  // tba (optional): { en, de, es } text shown when the exact day isn't known yet.
   const CONCERTS = [
     { date: '2026-07-10', time: '19:00', venue: 'La Isla Food Truck',      maps: 'https://maps.app.goo.gl/VsxSjAuJhbWCbon98' },
     { date: '2026-11-13', time: '19:00', venue: 'Gleis 58',                maps: 'https://maps.app.goo.gl/vd3J2YxppqCvBBCf8' },
     { date: '2026-11-28', time: '19:00', venue: 'T-Punto Gourmet Factory', maps: 'https://maps.app.goo.gl/mV9wwQ8G89LMULTM8' },
     { date: '2026-11-29', time: '16:00', venue: { en: 'Restaurant Max', de: 'Restaurant Max', es: 'Restaurante Max' }, maps: 'https://maps.app.goo.gl/CihMGt1TMiybtVzTA' },
+    // Exact date not known yet: 'date' is the last possible day (keeps it in "Upcoming" until then), 'tba' is the text shown instead
+    { date: '2027-06-27', venue: 'UPK Basel', maps: 'https://maps.app.goo.gl/PbJda6CdLd1f6C7X7',
+      tba: { en: 'Mid/late June 2027 · date TBA', de: 'Mitte/Ende Juni 2027 · Datum folgt', es: 'Mediados/finales de junio 2027 · fecha por confirmar' } },
   ];
 
   (function renderConcerts() {
@@ -1437,14 +1441,14 @@
       const [y, m, d] = c.date.split('-').map(Number);
       const v = typeof c.venue === 'string' ? { en: c.venue, de: c.venue, es: c.venue } : c.venue;
       const t = c.time ? ' - ' + c.time : '';
-      const when = {
+      const when = c.tba || {
         en: `${MONTHS.en[m-1]} ${ord(d)} ${y}${t}`,
         de: `${d}. ${MONTHS.de[m-1]} ${y}${t}`,
         es: `${d} ${MONTHS.es[m-1]} ${y}${t}`,
       };
       const maps = c.maps ? `<a href="${esc(c.maps)}" target="_blank" rel="noopener" class="maps-link" title="Open in Google Maps" aria-label="${esc(v.en)} in Google Maps">${pin}</a>` : '';
       return `<div class="concert-item">
-        <div class="concert-date"><div class="day">${pad(d)}.${pad(m)}</div><div class="month">${y}</div></div>
+        <div class="concert-date"><div class="day">${c.tba ? '??' : pad(d)}.${pad(m)}</div><div class="month">${y}</div></div>
         <div class="concert-info">
           <div class="venue">${LANGS.map(l => `<span data-lang="${l}">${esc(v[l])}</span>`).join('')}${maps}</div>
           <div class="location">${esc(c.location || 'Basel, Switzerland')}</div>
